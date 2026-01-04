@@ -1,20 +1,33 @@
 @extends('layout');
 
 @section('content');
-<h3>Home Page</h3>
-<div class="card" style="width: 18rem;">
-  <img class="card-img-top" src="..." alt="Card image cap">
-  <div class="card-body">
-    <h5 class="card-title">
-        {{ $data }}
-    </h5>
+<div class="container">
     <div>
-        @foreach ($data as $post )
-        
-    @endforeach
+        <a href="posts/create" class="btn btn-success">New Post</a>
     </div>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
+    <h3>Contents</h3>
+
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    
+        @foreach ($data as $post )
+        <div>
+            <h5 class="card-title">{{ $post->name }}</h5>
+            <p class="card-text">{{ $post->description }}</p>
+            <a href="/posts/{{ $post->id }}" class="btn btn-primary">View</a>
+            <a href="/posts/{{ $post->id }}/edit" class="btn btn-warning">Edit</a>
+            <form action="/posts/{{ $post->id }}" method="post">
+            @csrf
+            @method('DELETE');
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+        </div>
+
+        <hr>
+    @endforeach
+
+    
   </div>
+</div>
 </div>
 @endsection
